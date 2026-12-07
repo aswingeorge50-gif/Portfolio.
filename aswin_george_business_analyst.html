@@ -1,0 +1,1362 @@
+<!-- ... existing code ... -->
+    /* Print styling so "Download / Print PDF" exports a clean, authentic certificate sheet */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cert-pdf-modal,
+      #cert-pdf-modal * {
+        visibility: visible;
+      }
+      #cert-pdf-modal {
+        position: fixed;
+        inset: 0;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+      }
+      #cert-modal-toolbar,
+      .no-print {
+        display: none !important;
+      }
+      #cert-printable-sheet {
+        box-shadow: none !important;
+        border: 2px solid #3A1214 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-champagne">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div class="bg-burgundy text-champagne px-5 py-3.5 rounded-2xl shadow-2xl border border-champagne/20 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-champagne"></span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Main Outer Editorial Wrapper -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+
+    <!-- ==================== 1. TOP NAVIGATION & HERO CARD ==================== -->
+    <header id="hero" class="bg-canvas rounded-[2rem] border border-burgundy/12 shadow-editorial overflow-hidden">
+      
+      <!-- Top Navigation Bar (No repeated name, no AG monogram) -->
+      <nav class="flex items-center justify-between px-5 sm:px-10 py-5 border-b border-burgundy/10 bg-canvas/95 backdrop-blur-md sticky top-0 z-40">
+        <!-- Role Identifier -->
+        <a href="#hero" class="inline-flex items-center gap-2.5 text-xs font-bold tracking-widest text-burgundy uppercase">
+          <span class="w-2.5 h-2.5 rounded-full bg-burgundy"></span>
+          <span>Business Analyst</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-widest text-ink/80 uppercase">
+          <a href="#hero" class="hover:text-burgundy">Home</a>
+          <a href="#about" class="hover:text-burgundy">About</a>
+          <a href="#experience" class="hover:text-burgundy">Experience</a>
+          <a href="#skills" class="hover:text-burgundy">Skills</a>
+          <a href="#projects" class="hover:text-burgundy">Projects</a>
+          <a href="#certifications" class="hover:text-burgundy">Certifications</a>
+          <a href="#contact" class="hover:text-burgundy">Contact</a>
+        </div>
+
+        <!-- Primary Pill CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="inline-flex items-center gap-2.5 bg-burgundy hover:bg-burgundyLight text-champagne text-xs font-semibold tracking-wider uppercase px-4 sm:px-5 py-2.5 rounded-full shadow-sm">
+            <span class="w-5 h-5 rounded-full bg-champagne/15 flex items-center justify-center text-champagne">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </span>
+            <span>Get In Touch</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="lg:hidden p-2.5 rounded-xl border border-burgundy/15 text-burgundy hover:bg-champagne/50">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-alabaster border-b border-burgundy/10 px-6 py-4 space-y-2.5">
+        <div class="grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-wider text-burgundy">
+          <a href="#hero" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-champagne">Home</a>
+          <a href="#about" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-champagne">About</a>
+          <a href="#experience" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-champagne">Experience</a>
+          <a href="#skills" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-champagne">Skills</a>
+          <a href="#projects" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-champagne">Projects</a>
+          <a href="#certifications" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-champagne">Certifications</a>
+          <a href="#contact" class="mobile-nav-link py-2 px-3 rounded-lg hover:bg-champagne col-span-2">Contact</a>
+        </div>
+      </div>
+
+      <!-- Hero Content Area -->
+      <div class="relative px-5 sm:px-10 lg:px-12 pt-8 pb-12 lg:py-14 bg-gradient-to-br from-canvas via-canvas to-alabaster">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <!-- Left Vertical Contact Rail + Waist-Up Portrait Frame (Cols 1-6) -->
+          <div class="lg:col-span-6 flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
+            
+            <!-- Vertical Contact Rail -->
+            <div class="flex sm:flex-col items-center justify-center gap-4 sm:gap-5 order-2 sm:order-1">
+              <a href="https://www.linkedin.com/in/aswin-george-myloth2255" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" class="w-10 h-10 rounded-full border border-burgundy/20 bg-canvas hover:bg-burgundy hover:text-champagne text-burgundy text-xs font-bold tracking-wider flex items-center justify-center shadow-sm">
+                LI
+              </a>
+              <button onclick="copyText('aswingeorge50@gmail.com', 'Email copied: aswingeorge50@gmail.com')" title="Copy Email" class="w-10 h-10 rounded-full border border-burgundy/20 bg-canvas hover:bg-burgundy hover:text-champagne text-burgundy text-xs font-bold tracking-wider flex items-center justify-center shadow-sm">
+                EM
+              </button>
+              <button onclick="copyText('+91 6282681127', 'Phone copied: +91 6282681127')" title="Copy Phone" class="w-10 h-10 rounded-full border border-burgundy/20 bg-canvas hover:bg-burgundy hover:text-champagne text-burgundy text-xs font-bold tracking-wider flex items-center justify-center shadow-sm">
+                PH
+              </button>
+              <div class="hidden sm:block w-px h-14 bg-burgundy/20"></div>
+            </div>
+
+            <!-- Waist-Up Editorial Studio Portrait Card -->
+            <div class="relative w-full max-w-[340px] sm:max-w-[360px] aspect-[4/4.6] rounded-[1.75rem] p-2.5 bg-champagne/70 border border-burgundy/15 shadow-card order-1 sm:order-2">
+              <div class="portrait-studio-frame w-full h-full rounded-[1.35rem] border border-burgundy/10 relative">
+                <img 
+                  src="image_generation_content/9664341105594760159" 
+                  alt="Studio portrait in formal business attire" 
+                  class="portrait-waist-up"
+                  onerror="this.onerror=null; this.src='IMG_9259.jpg';"
+                />
+
+                <!-- Subtle bottom studio tag -->
+                <div class="absolute bottom-3 left-3 right-3 z-20 bg-canvas/92 backdrop-blur-md px-3.5 py-2 rounded-xl border border-burgundy/10 flex items-center justify-between">
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-burgundy/70">Career Focus</p>
+                    <p class="text-xs font-semibold text-burgundy">MBA Business Analytics • AI &amp; Data</p>
+                  </div>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Typography Stack (Cols 7-12) -->
+          <div class="lg:col-span-6 flex flex-col justify-between text-center lg:text-right space-y-6 lg:pl-4">
+            
+            <!-- Top Editorial Statement -->
+            <div class="lg:ml-auto max-w-md space-y-3">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-champagne border border-burgundy/15 text-burgundy text-[11px] font-semibold uppercase tracking-widest">
+                <span>Business Analyst</span>
+                <span>•</span>
+                <span>AI &amp; Financial Analytics</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium uppercase tracking-wider text-muted leading-relaxed">
+                BUSINESS ANALYST FOCUSED ON AI-ENABLED ANALYTICS, FINANCIAL REPORTING, AND DATA-DRIVEN DECISION MAKING.
+              </p>
+            </div>
+
+            <!-- Massive Stacked Display Name (No copyright mark) -->
+            <div class="pt-1">
+              <h1 class="font-display-tight font-bold text-6xl sm:text-7xl xl:text-[5.6rem] text-burgundy uppercase tracking-tight">
+                ASWIN<br/>GEORGE
+              </h1>
+            </div>
+
+            <!-- Clean Role Pills -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2 pt-1">
+              <span class="px-3.5 py-1.5 rounded-full bg-alabaster border border-burgundy/15 text-burgundy text-xs font-semibold">
+                Business Analyst
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-champagne border border-burgundy/15 text-burgundy text-xs font-semibold">
+                MBA Business Analytics
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-alabaster border border-burgundy/15 text-burgundy text-xs font-semibold">
+                Financial &amp; Data Operations
+              </span>
+            </div>
+
+            <!-- Bottom Hero Action Bar -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3 pt-2">
+              <a href="#experience" class="inline-flex items-center gap-2 bg-burgundy hover:bg-burgundyLight text-champagne text-xs font-semibold uppercase tracking-wider px-6 py-3.5 rounded-full shadow-md">
+                <span>Explore Experience</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg>
+              </a>
+              <a href="#certifications" class="inline-flex items-center gap-2 bg-canvas hover:bg-champagne text-burgundy border border-burgundy/25 text-xs font-semibold uppercase tracking-wider px-6 py-3.5 rounded-full">
+                <span>View Certifications</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. ABOUT ME SECTION ==================== -->
+    <section id="about" class="mt-8 bg-canvas rounded-[2rem] border border-burgundy/12 shadow-editorial p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-champagne via-burgundy/20 to-champagne"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
+        
+        <!-- Left Column: Section Heading & Block 02 (Cols 1-6) -->
+        <div class="lg:col-span-6 space-y-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-burgundy/60 block mb-2">Executive Profile</span>
+            <h2 class="font-display-tight font-bold text-5xl sm:text-6xl text-burgundy uppercase">
+              ABOUT ME
+            </h2>
+          </div>
+
+          <!-- 02 MY JOURNEY -->
+          <div class="bg-champagne/45 rounded-2xl p-6 sm:p-7 border border-burgundy/12 max-w-md lg:ml-12">
+            <span class="font-display font-bold text-sm text-burgundy/70 tracking-widest block mb-1">02</span>
+            <h3 class="font-display font-bold text-xl text-burgundy uppercase tracking-wide mb-2.5">
+              MY JOURNEY
+            </h3>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              Transitioning from two years of hands-on financial operations, general ledger management, and audit compliance into a dedicated <strong>Business Analyst</strong> career. By pairing a commerce foundation (<strong>B.Com, CGPA: 7.18</strong>) with an <strong>MBA in Business Analytics</strong>, I bridge commercial financial acumen with <strong>Python, MySQL, Power BI, predictive analytics, and AI workflows</strong> to solve complex business problems and guide strategic decisions.
+            </p>
+          </div>
+
+          <!-- Secondary Cropped Waist-Up Portrait Card -->
+          <div class="max-w-sm lg:ml-12">
+            <div class="portrait-studio-frame rounded-[1.5rem] aspect-[4/3.6] border border-burgundy/15 p-2 bg-champagne/60 shadow-card">
+              <div class="w-full h-full rounded-[1.15rem] overflow-hidden relative bg-alabaster">
+                <img 
+                  src="image_generation_content/9664341105594760159" 
+                  alt="Waist-up studio portrait" 
+                  class="portrait-about-crop"
+                  onerror="this.onerror=null; this.src='IMG_9259.jpg';"
+                />
+                <div class="absolute bottom-3 left-3 z-20 bg-burgundy/90 text-champagne px-3 py-1 rounded-full text-[11px] font-medium tracking-wide">
+                  Bangalore &amp; Punjab, India
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Block 01 & Block 03 (Cols 7-12) -->
+        <div class="lg:col-span-6 space-y-10 lg:pt-6">
+          
+          <!-- 01 WHO I AM -->
+          <div class="bg-alabaster rounded-2xl p-6 sm:p-7 border border-burgundy/12 max-w-md lg:ml-auto">
+            <span class="font-display font-bold text-sm text-burgundy/70 tracking-widest block mb-1">01</span>
+            <h3 class="font-display font-bold text-xl text-burgundy uppercase tracking-wide mb-2.5">
+              WHO I AM
+            </h3>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              Currently pursuing an <strong>MBA in Business Analytics</strong> at <strong>Lovely Professional University</strong>, with a dedicated career focus on business analytics, financial intelligence, and AI-enabled solutions.
+            </p>
+          </div>
+
+          <!-- Quick Key Metrics Strip -->
+          <div class="grid grid-cols-3 gap-3 max-w-md lg:ml-auto">
+            <div class="bg-canvas border border-burgundy/12 rounded-2xl p-4 text-center shadow-sm">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-burgundy">2+ Yrs</p>
+              <p class="text-[11px] font-medium text-muted uppercase tracking-wider mt-1">Finance &amp; Ops</p>
+            </div>
+            <div class="bg-champagne border border-burgundy/12 rounded-2xl p-4 text-center shadow-sm">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-burgundy">20+</p>
+              <p class="text-[11px] font-medium text-muted uppercase tracking-wider mt-1">Fleet Audits</p>
+            </div>
+            <div class="bg-canvas border border-burgundy/12 rounded-2xl p-4 text-center shadow-sm">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-burgundy">6+</p>
+              <p class="text-[11px] font-medium text-muted uppercase tracking-wider mt-1">Certifications</p>
+            </div>
+          </div>
+
+          <!-- 03 MY APPROACH -->
+          <div class="bg-alabaster rounded-2xl p-6 sm:p-7 border border-burgundy/12 max-w-md lg:ml-auto">
+            <span class="font-display font-bold text-sm text-burgundy/70 tracking-widest block mb-1">03</span>
+            <h3 class="font-display font-bold text-xl text-burgundy uppercase tracking-wide mb-2.5">
+              MY APPROACH
+            </h3>
+            <p class="text-sm text-ink/85 leading-relaxed">
+              Applies financial and accounting rigor with <strong>Python, MySQL, Power BI, Microsoft Excel, and predictive analytics</strong>—enhanced by Generative AI and Agentic AI tools (ChatGPT, Claude, and Google tools)—to transform raw operational data into actionable business insights.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BUILT THROUGH EXPERIENCE & EDUCATION ==================== -->
+    <section id="experience" class="mt-8 bg-canvas rounded-[2rem] border border-burgundy/12 shadow-editorial p-6 sm:p-10 lg:p-14">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-burgundy/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-burgundy/60 block mb-2">Career &amp; Academic Trajectory</span>
+          <h2 class="font-display-tight font-bold text-4xl sm:text-6xl text-burgundy uppercase">
+            BUILT THROUGH<br/>EXPERIENCE
+          </h2>
+        </div>
+        <p class="text-sm text-muted max-w-md leading-relaxed">
+          A progressive blend of commercial accounting, regulatory compliance, enterprise financial reporting, and graduate-level business analytics.
+        </p>
+      </div>
+
+      <!-- Bento Grid (No calendar years displayed) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10">
+        
+        <!-- Card 1: B.Com -->
+        <div class="lg:col-span-5 bg-champagne rounded-[1.5rem] p-7 border border-burgundy/15 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <span class="year-outline text-5xl sm:text-6xl font-bold">B.COM</span>
+              <span class="px-3 py-1 rounded-full bg-burgundy text-champagne text-[11px] font-semibold uppercase tracking-wider">
+                Undergraduate
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-burgundy uppercase tracking-wide">
+              Bachelor of Commerce (Accounts and Taxation)
+            </h3>
+            <p class="text-sm font-semibold text-burgundy/85 mt-1">
+              St. Francis De Sales Degree College, Bangalore University
+            </p>
+          </div>
+          
+          <div class="mt-6 pt-4 border-t border-burgundy/15 flex items-center justify-between text-xs font-semibold text-burgundy">
+            <span>Accounts &amp; Taxation</span>
+            <span class="px-3 py-1 rounded-lg bg-canvas border border-burgundy/15">CGPA: 7.18</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Pursuing MBA -->
+        <div class="lg:col-span-7 bg-alabaster rounded-[1.5rem] p-7 border border-burgundy/15 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <span class="year-outline text-5xl sm:text-6xl font-bold">PURSUING</span>
+              <span class="px-3 py-1 rounded-full bg-champagne border border-burgundy/20 text-burgundy text-[11px] font-semibold uppercase tracking-wider">
+                Postgraduate
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-burgundy uppercase tracking-wide">
+              Master of Business Administration (MBA) — Business Analytics
+            </h3>
+            <p class="text-sm font-semibold text-burgundy/85 mt-1">
+              Lovely Professional University
+            </p>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Specializing in data-driven strategy, predictive modeling, SQL data engineering, BI visualization, and Generative/Agentic AI workflows for modern business problem-solving.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-burgundy/10 flex flex-wrap gap-2">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-canvas border border-burgundy/12 text-burgundy">Business Analytics</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-canvas border border-burgundy/12 text-burgundy">Predictive Modeling</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-canvas border border-burgundy/12 text-burgundy">AI-Enabled Solutions</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Accounts Executive -->
+        <div class="lg:col-span-12 bg-burgundy text-champagne rounded-[1.75rem] p-7 sm:p-10 shadow-xl relative overflow-hidden">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-champagne/15">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne/15 text-champagne text-xs font-semibold uppercase tracking-wider mb-3">
+                <span>Professional Experience</span>
+                <span>•</span>
+                <span>2 Years Tenure</span>
+              </div>
+              <h3 class="font-display font-bold text-3xl sm:text-4xl text-champagne uppercase tracking-wide">
+                Accounts Executive
+              </h3>
+              <p class="text-base sm:text-lg text-champagne/85 font-medium mt-1">
+                Soukya Indian Holistic Health Centre, Bangalore
+              </p>
+            </div>
+            <div class="year-outline-light text-4xl sm:text-6xl font-bold">
+              FINANCE &amp; OPS
+            </div>
+          </div>
+
+          <!-- 6 Detailed Responsibilities -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mt-7">
+            <div class="bg-white/5 border border-champagne/15 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-champagne text-burgundy font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+              <p class="text-sm text-champagne/90 leading-relaxed">
+                Processed vendor invoices, reimbursements, and expense reports ensuring accuracy and timely payments.
+              </p>
+            </div>
+
+            <div class="bg-white/5 border border-champagne/15 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-champagne text-burgundy font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+              <p class="text-sm text-champagne/90 leading-relaxed">
+                Maintained general ledger entries, reconciliations, and financial reports using <strong>Tally</strong> and <strong>MS Excel</strong>.
+              </p>
+            </div>
+
+            <div class="bg-white/5 border border-champagne/15 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-champagne text-burgundy font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+              <p class="text-sm text-champagne/90 leading-relaxed">
+                Coordinated with vendors, service providers, and internal departments to resolve discrepancies and ensure compliance.
+              </p>
+            </div>
+
+            <div class="bg-white/5 border border-champagne/15 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-champagne text-burgundy font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">04</span>
+              <p class="text-sm text-champagne/90 leading-relaxed">
+                Drafted and submitted official correspondence to government and regulatory authorities for operational and documentation requirements.
+              </p>
+            </div>
+
+            <div class="bg-white/5 border border-champagne/15 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-champagne text-burgundy font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">05</span>
+              <p class="text-sm text-champagne/90 leading-relaxed">
+                Managed and verified insurance quotations and renewals for <strong>over 20 company vehicles</strong>, ensuring timely coverage and compliance.
+              </p>
+            </div>
+
+            <div class="bg-white/5 border border-champagne/15 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-lg bg-champagne text-burgundy font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">06</span>
+              <p class="text-sm text-champagne/90 leading-relaxed">
+                Collaborated with the finance and operations teams to streamline expense tracking, improve documentation, and support audit readiness.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 4. KEY SKILLS & LANGUAGES ==================== -->
+    <section id="skills" class="mt-8 bg-canvas rounded-[2rem] border border-burgundy/12 shadow-editorial p-6 sm:p-10 lg:p-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-burgundy/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-burgundy/60 block mb-2">Core Competencies</span>
+          <h2 class="font-display-tight font-bold text-4xl sm:text-6xl text-burgundy uppercase">
+            SKILLS &amp; CAPABILITIES
+          </h2>
+        </div>
+
+        <!-- Interactive Category Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="skill-filters">
+          <button data-filter="all" class="skill-filter-btn active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-burgundy text-champagne">
+            All
+          </button>
+          <button data-filter="technical" class="skill-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-alabaster text-burgundy border border-burgundy/15 hover:bg-champagne">
+            Technical Skills
+          </button>
+          <button data-filter="ai" class="skill-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-alabaster text-burgundy border border-burgundy/15 hover:bg-champagne">
+            AI &amp; Digital Tools
+          </button>
+          <button data-filter="domain" class="skill-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-alabaster text-burgundy border border-burgundy/15 hover:bg-champagne">
+            Domain Knowledge
+          </button>
+          <button data-filter="professional" class="skill-filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-alabaster text-burgundy border border-burgundy/15 hover:bg-champagne">
+            Professional &amp; Languages
+          </button>
+        </div>
+      </div>
+
+      <!-- Skills Bento Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-9" id="skills-grid">
+        
+        <!-- Technical Skills -->
+        <div data-category="technical" class="skill-card bg-alabaster rounded-[1.5rem] p-7 border border-burgundy/12">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-2xl text-burgundy uppercase">Technical Skills</h3>
+            <span class="text-xs font-bold text-burgundy/60 uppercase tracking-widest">Analytics Stack</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-4 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-semibold text-burgundy shadow-sm">Python</span>
+            <span class="px-4 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-semibold text-burgundy shadow-sm">MySQL</span>
+            <span class="px-4 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-semibold text-burgundy shadow-sm">Power BI</span>
+            <span class="px-4 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-semibold text-burgundy shadow-sm">Microsoft Excel</span>
+            <span class="px-4 py-2 rounded-xl bg-champagne border border-burgundy/15 text-sm font-semibold text-burgundy shadow-sm">Predictive Analytics</span>
+          </div>
+        </div>
+
+        <!-- AI & Digital Tools -->
+        <div data-category="ai" class="skill-card bg-champagne/55 rounded-[1.5rem] p-7 border border-burgundy/12">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-2xl text-burgundy uppercase">AI &amp; Digital Tools</h3>
+            <span class="text-xs font-bold text-burgundy/60 uppercase tracking-widest">Next-Gen Workflows</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-4 py-2 rounded-xl bg-burgundy text-champagne text-sm font-semibold shadow-sm">Generative AI</span>
+            <span class="px-4 py-2 rounded-xl bg-burgundy text-champagne text-sm font-semibold shadow-sm">Agentic AI</span>
+            <span class="px-4 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-semibold text-burgundy shadow-sm">ChatGPT</span>
+            <span class="px-4 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-semibold text-burgundy shadow-sm">Claude</span>
+            <span class="px-4 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-semibold text-burgundy shadow-sm">Google Tools</span>
+          </div>
+        </div>
+
+        <!-- Domain Knowledge -->
+        <div data-category="domain" class="skill-card bg-alabaster rounded-[1.5rem] p-7 border border-burgundy/12">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-2xl text-burgundy uppercase">Domain Knowledge</h3>
+            <span class="text-xs font-bold text-burgundy/60 uppercase tracking-widest">Finance &amp; Operations</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Business Analytics</span>
+            <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Accounting Principles</span>
+            <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Financial Reporting</span>
+            <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Vendor Management</span>
+            <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Expense Tracking</span>
+            <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Reconciliations</span>
+            <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Audit Support</span>
+          </div>
+        </div>
+
+        <!-- Professional Skills & Languages -->
+        <div data-category="professional" class="skill-card bg-alabaster rounded-[1.5rem] p-7 border border-burgundy/12 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display font-bold text-2xl text-burgundy uppercase">Professional Skills</h3>
+              <span class="text-xs font-bold text-burgundy/60 uppercase tracking-widest">Leadership</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Analytical Thinking</span>
+              <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Problem-Solving</span>
+              <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Communication</span>
+              <span class="px-3.5 py-2 rounded-xl bg-canvas border border-burgundy/15 text-sm font-medium text-ink">Time Management</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-burgundy/10 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-burgundy">Languages:</span>
+            <div class="flex items-center gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-full bg-champagne border border-burgundy/15 text-xs font-semibold text-burgundy">English</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-burgundy text-champagne text-xs font-semibold">Malayalam — Native</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROJECTS & ACCOMPLISHMENTS (Second to Last) ==================== -->
+    <section id="projects" class="mt-8 bg-canvas rounded-[2rem] border border-burgundy/12 shadow-editorial p-6 sm:p-10 lg:p-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-burgundy/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-burgundy/60 block mb-2">Impact &amp; Research</span>
+          <h2 class="font-display-tight font-bold text-4xl sm:text-6xl text-burgundy uppercase">
+            PROJECTS &amp; ACCOMPLISHMENTS
+          </h2>
+        </div>
+        <span class="text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full bg-champagne text-burgundy border border-burgundy/15 self-start md:self-auto">
+          Venture Execution &amp; Financial Research
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 mt-9">
+        
+        <!-- Project 1: Bagge -->
+        <article class="group bg-alabaster hover:bg-champagne/40 rounded-[1.75rem] p-7 sm:p-9 border border-burgundy/15 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="px-3.5 py-1.5 rounded-full bg-burgundy text-champagne text-xs font-semibold uppercase tracking-wider">
+                MBA Project
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-emerald-900/10 text-emerald-900 border border-emerald-900/20 text-xs font-bold">
+                ₹20,000 Revenue / 1 Month
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-burgundy uppercase tracking-wide">
+              Bagge (BAGG) — Eco-Friendly Printed Tote Bag Brand
+            </h3>
+
+            <ul class="mt-5 space-y-3 text-sm text-ink/85 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-burgundy mt-2 shrink-0"></span>
+                <span>Collaborated in a four-member team to develop and launch <strong>BAGG</strong>, an eco-friendly printed tote bag brand.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-burgundy mt-2 shrink-0"></span>
+                <span>Generated <strong>₹20,000 in revenue in one month</strong> through the project via structured pricing, unit-cost tracking, and targeted go-to-market execution.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-burgundy/12 flex flex-wrap gap-2">
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-canvas border border-burgundy/12 text-burgundy">Brand Launch</span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-canvas border border-burgundy/12 text-burgundy">Revenue Generation</span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-canvas border border-burgundy/12 text-burgundy">4-Member Team</span>
+          </div>
+        </article>
+
+        <!-- Project 2: Published Research Paper -->
+        <article class="group bg-champagne/60 hover:bg-champagne/85 rounded-[1.75rem] p-7 sm:p-9 border border-burgundy/15 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="px-3.5 py-1.5 rounded-full bg-burgundy text-champagne text-xs font-semibold uppercase tracking-wider">
+                Published Research Paper
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-canvas text-burgundy border border-burgundy/15 text-xs font-bold">
+                Corporate Finance
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-burgundy uppercase tracking-wide">
+              Eicher Motors — Cost of Capital with Peer Comparison
+            </h3>
+
+            <ul class="mt-5 space-y-3 text-sm text-ink/85 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-burgundy mt-2 shrink-0"></span>
+                <span>Co-authored a team study of <strong>Eicher Motors Limited’s</strong> cost of capital, covering <strong>WACC</strong>, <strong>cost of equity</strong>, and <strong>cost of debt</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-burgundy mt-2 shrink-0"></span>
+                <span>Compared the company’s cost of capital with industry peers to evaluate capital structure competitiveness.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-7 pt-5 border-t border-burgundy/12 flex flex-wrap gap-2">
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-canvas border border-burgundy/12 text-burgundy">WACC Modeling</span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-canvas border border-burgundy/12 text-burgundy">Cost of Equity &amp; Debt</span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-canvas border border-burgundy/12 text-burgundy">Peer Benchmarking</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6. CERTIFICATIONS (Last Content Section — Authentic PDF Details + Direct Links) ==================== -->
+    <section id="certifications" class="mt-8 bg-canvas rounded-[2rem] border border-burgundy/12 shadow-editorial p-6 sm:p-10 lg:p-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-burgundy/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-burgundy/60 block mb-2">Verified Credentials &amp; Official PDFs</span>
+          <h2 class="font-display-tight font-bold text-4xl sm:text-6xl text-burgundy uppercase">
+            CERTIFICATIONS
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-muted max-w-md">
+          Click <strong>Verify Credential</strong> to open the official LinkedIn Learning / Coursera verification link, or <strong>View Certificate PDF</strong> to inspect and download the complete credential record.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-9">
+        
+        <!-- Cert 1: What Is Generative AI? -->
+        <div class="bg-alabaster hover:bg-champagne/45 rounded-2xl p-6 border border-burgundy/12 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="px-3 py-1 rounded-full bg-canvas border border-burgundy/15 text-[11px] font-bold text-burgundy uppercase tracking-wider">LinkedIn Learning</span>
+              <span class="px-2.5 py-1 rounded-full bg-champagne border border-burgundy/15 text-[11px] font-bold text-burgundy">
+                2.00 CPE Credits
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-burgundy leading-snug">
+              What Is Generative AI?
+            </h3>
+            <p class="text-xs text-muted mt-1.5">
+              NASBA CPE Sponsor • Field: Information Technology
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">Generative AI Tools</span>
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">Artificial Intelligence (AI)</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-burgundy/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://lnkd.in/dEGSUQYB" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy hover:underline">
+              <span>Verify Credential</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+            <button onclick="openCertPdf('genai')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-burgundy hover:bg-burgundyLight text-champagne text-xs font-semibold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+              <span>View Certificate PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 2: Introduction to Career Skills in Data Analytics -->
+        <div class="bg-champagne/45 hover:bg-champagne/75 rounded-2xl p-6 border border-burgundy/12 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="px-3 py-1 rounded-full bg-canvas border border-burgundy/15 text-[11px] font-bold text-burgundy uppercase tracking-wider">LinkedIn Learning</span>
+              <span class="px-2.5 py-1 rounded-full bg-canvas border border-burgundy/15 text-[11px] font-bold text-burgundy">
+                2h 21m
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-burgundy leading-snug">
+              Introduction to Career Skills in Data Analytics
+            </h3>
+            <p class="text-xs text-muted mt-1.5">
+              Course Completion • Analytical Foundations
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">Data Analytics</span>
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">Tech Career Skills</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-burgundy/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://lnkd.in/dz74rr2j" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy hover:underline">
+              <span>Verify Credential</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+            <button onclick="openCertPdf('career')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-burgundy hover:bg-burgundyLight text-champagne text-xs font-semibold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+              <span>View Certificate PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 3: SQL Server Administration -->
+        <div class="bg-alabaster hover:bg-champagne/45 rounded-2xl p-6 border border-burgundy/12 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="px-3 py-1 rounded-full bg-canvas border border-burgundy/15 text-[11px] font-bold text-burgundy uppercase tracking-wider">LinkedIn Learning</span>
+              <span class="px-2.5 py-1 rounded-full bg-champagne border border-burgundy/15 text-[11px] font-bold text-burgundy">
+                12h 22m
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-burgundy leading-snug">
+              SQL Server Administration
+            </h3>
+            <p class="text-xs text-muted mt-1.5">
+              Course Completion • Database Systems
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">Microsoft SQL Server</span>
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">Database Administration</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-burgundy/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://lnkd.in/d3nwPeg7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy hover:underline">
+              <span>Verify Credential</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+            <button onclick="openCertPdf('sqladmin')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-burgundy hover:bg-burgundyLight text-champagne text-xs font-semibold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+              <span>View Certificate PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 4: Complete Guide to SQL for Data Engineering -->
+        <div class="bg-champagne/45 hover:bg-champagne/75 rounded-2xl p-6 border border-burgundy/12 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="px-3 py-1 rounded-full bg-canvas border border-burgundy/15 text-[11px] font-bold text-burgundy uppercase tracking-wider">LinkedIn Learning</span>
+              <span class="px-2.5 py-1 rounded-full bg-canvas border border-burgundy/15 text-[11px] font-bold text-burgundy">
+                7h 15m
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-burgundy leading-snug">
+              Complete Guide to SQL for Data Engineering: from Beginner to Advanced
+            </h3>
+            <p class="text-xs text-muted mt-1.5">
+              Course Completion • Data Pipelines &amp; Querying
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">Data Engineering</span>
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">SQL</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-burgundy/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://lnkd.in/d8TvY2mW" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy hover:underline">
+              <span>Verify Credential</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+            <button onclick="openCertPdf('sqleng')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-burgundy hover:bg-burgundyLight text-champagne text-xs font-semibold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+              <span>View Certificate PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 5: Intro to Snowflake -->
+        <div class="bg-alabaster hover:bg-champagne/45 rounded-2xl p-6 border border-burgundy/12 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="px-3 py-1 rounded-full bg-canvas border border-burgundy/15 text-[11px] font-bold text-burgundy uppercase tracking-wider">LinkedIn Learning</span>
+              <span class="px-2.5 py-1 rounded-full bg-champagne border border-burgundy/15 text-[11px] font-bold text-burgundy">
+                5h 27m
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-burgundy leading-snug">
+              Intro to Snowflake for Devs, Data Scientists, Data Engineers
+            </h3>
+            <p class="text-xs text-muted mt-1.5">
+              Course Completion • Cloud Data Warehousing
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">Snowflake</span>
+              <span class="px-2.5 py-1 rounded-lg bg-canvas border border-burgundy/12 text-[11px] font-semibold text-burgundy">Data Engineering</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-burgundy/10 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://lnkd.in/dZsq7dy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy hover:underline">
+              <span>Verify Credential</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+            <button onclick="openCertPdf('snowflake')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-burgundy hover:bg-burgundyLight text-champagne text-xs font-semibold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+              <span>View Certificate PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cert 6: Google Finance Data Analyst Professional Certificate -->
+        <div class="bg-burgundy text-champagne rounded-2xl p-6 border border-burgundy flex flex-col justify-between shadow-md">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="px-3 py-1 rounded-full bg-champagne text-burgundy text-[11px] font-bold uppercase tracking-wider">Coursera • Google</span>
+              <span class="px-2.5 py-1 rounded-full bg-champagne/15 text-champagne text-[11px] font-semibold">
+                8-Course Certificate
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-champagne leading-snug">
+              Google Finance Data Analyst Professional Certificate
+            </h3>
+            <p class="text-xs text-champagne/75 mt-1.5">
+              Google Career Certificates • Financial &amp; Data Analytics
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-champagne/20 text-[11px] font-semibold text-champagne">Data Visualization</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-champagne/20 text-[11px] font-semibold text-champagne">R Programming &amp; Capstone</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-champagne/15 flex flex-wrap items-center justify-between gap-2">
+            <a href="https://coursera.org/verify/professional-cert/G3PUDFD5USMD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-champagne hover:underline">
+              <span>Verify Credential</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+            <button onclick="openCertPdf('google')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-champagne hover:bg-champagneDark text-burgundy text-xs font-semibold">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+              <span>View Certificate PDF</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT & EDITORIAL FOOTER ==================== -->
+    <section id="contact" class="mt-8 bg-canvas rounded-[2rem] border border-burgundy/12 shadow-editorial p-4 sm:p-8 lg:p-10">
+      
+      <!-- Deep Burgundy Split Contact Card -->
+      <div class="bg-burgundy text-champagne rounded-[1.75rem] p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Left Info Column (Cols 1-5) -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-champagne/65 block mb-2">Direct Collaboration</span>
+              <h2 class="font-display-tight font-bold text-4xl sm:text-5xl text-champagne uppercase">
+                LET’S CONNECT &amp; ANALYZE
+              </h2>
+              <p class="text-sm text-champagne/80 mt-4 leading-relaxed">
+                Open to Business Analyst, Financial Data Analyst, and AI-Enabled Strategy opportunities. Reach out directly via email, phone, or LinkedIn.
+              </p>
+            </div>
+
+            <!-- Direct Click-to-Copy Contact Cards -->
+            <div class="space-y-3">
+              <button onclick="copyText('aswingeorge50@gmail.com', 'Email copied to clipboard')" class="w-full text-left bg-white/8 hover:bg-white/14 border border-champagne/20 rounded-2xl p-4 flex items-center justify-between group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-full bg-champagne text-burgundy flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-wider text-champagne/65">Email Address (Click to Copy)</p>
+                    <p class="text-sm font-semibold text-champagne">aswingeorge50@gmail.com</p>
+                  </div>
+                </div>
+                <span class="text-xs text-champagne/70 group-hover:text-champagne">Copy</span>
+              </button>
+
+              <button onclick="copyText('+91 6282681127', 'Phone number copied to clipboard')" class="w-full text-left bg-white/8 hover:bg-white/14 border border-champagne/20 rounded-2xl p-4 flex items-center justify-between group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-full bg-champagne text-burgundy flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-wider text-champagne/65">Phone / WhatsApp (Click to Copy)</p>
+                    <p class="text-sm font-semibold text-champagne">+91 6282681127</p>
+                  </div>
+                </div>
+                <span class="text-xs text-champagne/70 group-hover:text-champagne">Copy</span>
+              </button>
+
+              <a href="https://www.linkedin.com/in/aswin-george-myloth2255" target="_blank" rel="noopener noreferrer" class="w-full text-left bg-white/8 hover:bg-white/14 border border-champagne/20 rounded-2xl p-4 flex items-center justify-between group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-full bg-champagne text-burgundy flex items-center justify-center font-display font-bold text-sm shrink-0">
+                    in
+                  </div>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-wider text-champagne/65">LinkedIn Network</p>
+                    <p class="text-sm font-semibold text-champagne">linkedin.com/in/aswin-george-myloth2255</p>
+                  </div>
+                </div>
+                <span class="text-xs text-champagne/70 group-hover:text-champagne">Open ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Contact Form (Cols 6-12) -->
+          <div class="lg:col-span-7 bg-white/6 border border-champagne/15 rounded-2xl p-6 sm:p-8">
+            <form id="contact-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="block text-[11px] font-bold uppercase tracking-wider text-champagne/80 mb-2">Full Name *</label>
+                  <input type="text" id="sender-name" required placeholder="Your Name" class="w-full bg-transparent border-b border-champagne/30 focus:border-champagne py-2.5 text-sm text-champagne placeholder-champagne/40 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-[11px] font-bold uppercase tracking-wider text-champagne/80 mb-2">Email Address *</label>
+                  <input type="email" id="sender-email" required placeholder="name@company.com" class="w-full bg-transparent border-b border-champagne/30 focus:border-champagne py-2.5 text-sm text-champagne placeholder-champagne/40 focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="inquiry-type" class="block text-[11px] font-bold uppercase tracking-wider text-champagne/80 mb-2">Opportunity / Inquiry</label>
+                  <select id="inquiry-type" class="w-full bg-burgundy border-b border-champagne/30 focus:border-champagne py-2.5 text-sm text-champagne focus:outline-none">
+                    <option value="Business Analyst Role">Business Analyst Role</option>
+                    <option value="Financial Data Analytics">Financial Data Analytics</option>
+                    <option value="AI & BI Consulting">AI &amp; BI Consulting</option>
+                    <option value="General Networking">General Networking</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="organization" class="block text-[11px] font-bold uppercase tracking-wider text-champagne/80 mb-2">Organization</label>
+                  <input type="text" id="organization" placeholder="Company / Institution" class="w-full bg-transparent border-b border-champagne/30 focus:border-champagne py-2.5 text-sm text-champagne placeholder-champagne/40 focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="message-body" class="block text-[11px] font-bold uppercase tracking-wider text-champagne/80 mb-2">Message Details *</label>
+                <textarea id="message-body" rows="3" required placeholder="Share role details, analytical project scope, or collaboration notes..." class="w-full bg-transparent border-b border-champagne/30 focus:border-champagne py-2.5 text-sm text-champagne placeholder-champagne/40 focus:outline-none resize-none"></textarea>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+                <button type="submit" class="inline-flex items-center gap-2.5 bg-champagne hover:bg-champagneDark text-burgundy text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-full shadow-md">
+                  <span class="w-5 h-5 rounded-full bg-burgundy/15 flex items-center justify-center">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                  </span>
+                  <span>Send Message</span>
+                </button>
+                <span id="form-feedback" class="text-xs font-medium text-champagne/90 hidden"></span>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Editorial Footer Block (No copyright mark, no repeated name, no years) -->
+      <footer class="mt-6 bg-champagne/65 rounded-[1.75rem] border border-burgundy/15 p-7 sm:p-10">
+        <div class="text-center max-w-2xl mx-auto pb-8 border-b border-burgundy/12">
+          <h3 class="font-display-tight font-bold text-3xl sm:text-5xl text-burgundy uppercase">
+            TURNING DATA INTO BUSINESS INSIGHTS
+          </h3>
+          <div class="mt-5">
+            <a href="#hero" class="inline-flex items-center gap-2 bg-burgundy hover:bg-burgundyLight text-champagne text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full">
+              <span>Back To Top ↑</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 text-xs">
+          <div>
+            <p class="font-bold uppercase tracking-widest text-burgundy/60 mb-3">Navigation</p>
+            <ul class="space-y-2 font-semibold text-burgundy uppercase tracking-wider">
+              <li><a href="#hero" class="hover:underline">Home</a></li>
+              <li><a href="#about" class="hover:underline">About Me</a></li>
+              <li><a href="#experience" class="hover:underline">Experience &amp; Education</a></li>
+              <li><a href="#skills" class="hover:underline">Skills</a></li>
+              <li><a href="#projects" class="hover:underline">Projects</a></li>
+              <li><a href="#certifications" class="hover:underline">Certifications</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="font-bold uppercase tracking-widest text-burgundy/60 mb-3">Core Expertise</p>
+            <ul class="space-y-2 font-semibold text-burgundy uppercase tracking-wider">
+              <li><a href="#skills" class="hover:underline">Business &amp; Predictive Analytics</a></li>
+              <li><a href="#skills" class="hover:underline">Python • MySQL • Power BI</a></li>
+              <li><a href="#skills" class="hover:underline">Generative &amp; Agentic AI</a></li>
+              <li><a href="#certifications" class="hover:underline">Financial Reporting &amp; Audit</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="font-bold uppercase tracking-widest text-burgundy/60 mb-3">Connect</p>
+            <ul class="space-y-2 font-semibold text-burgundy uppercase tracking-wider">
+              <li><a href="https://www.linkedin.com/in/aswin-george-myloth2255" target="_blank" rel="noopener noreferrer" class="hover:underline">LinkedIn Profile</a></li>
+              <li><button onclick="copyText('aswingeorge50@gmail.com', 'Email copied')" class="hover:underline uppercase">aswingeorge50@gmail.com</button></li>
+              <li><button onclick="copyText('+91 6282681127', 'Phone copied')" class="hover:underline">+91 6282681127</button></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+
+    </section>
+
+  </div>
+
+  <!-- ==================== CERTIFICATE PDF VIEWER MODAL (Authentic Official Credential Sheet) ==================== -->
+  <div id="cert-pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy/60 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-canvas border border-burgundy/20 rounded-[1.75rem] max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-8 relative">
+      
+      <!-- Modal Top Toolbar -->
+      <div id="cert-modal-toolbar" class="no-print flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-burgundy/12">
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded-full bg-champagne text-burgundy text-[11px] font-bold uppercase tracking-wider border border-burgundy/15">
+            Official Certificate PDF
+          </span>
+          <span id="cert-modal-issuer-top" class="text-xs font-semibold text-muted">LinkedIn Learning</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-champagne hover:bg-champagneDark text-burgundy border border-burgundy/15 text-xs font-semibold uppercase tracking-wider">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z"/></svg>
+            <span>Download / Print PDF</span>
+          </button>
+          <a id="cert-modal-external-link" href="https://lnkd.in/dEGSUQYB" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-burgundy hover:bg-burgundyLight text-champagne text-xs font-semibold uppercase tracking-wider">
+            <span>Open Credential Link ↗</span>
+          </a>
+          <button onclick="closeCertPdf()" aria-label="Close Certificate Modal" class="w-9 h-9 rounded-full bg-alabaster hover:bg-champagne text-burgundy flex items-center justify-center border border-burgundy/15">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Authentic Certificate PDF Sheet -->
+      <div id="cert-printable-sheet" class="mt-6 bg-canvas border-2 border-burgundy/25 rounded-2xl p-6 sm:p-10 relative overflow-hidden">
+        <!-- Decorative Top & Bottom Borders matching Official Certificate -->
+        <div class="absolute top-0 left-0 right-0 h-3 bg-burgundy"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-2 bg-champagneDark"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start pt-2">
+          
+          <!-- Left Seal & Accreditation Column (Cols 1-4) -->
+          <div class="md:col-span-4 flex flex-col items-center text-center bg-alabaster rounded-2xl p-5 border border-burgundy/12">
+            <!-- Official Seal SVG -->
+            <div id="cert-seal-container" class="w-28 h-28 rounded-full bg-burgundy text-champagne flex flex-col items-center justify-center shadow-md border-4 border-champagne p-2">
+              <span id="cert-seal-badge" class="font-display font-bold text-2xl tracking-wider">in</span>
+              <span class="text-[9px] font-bold uppercase tracking-widest mt-1 text-champagne/90">VERIFIED</span>
+            </div>
+
+            <p id="cert-issuer-name" class="font-display font-bold text-lg text-burgundy uppercase tracking-wide mt-4">
+              LinkedIn Learning
+            </p>
+            <p id="cert-meta-pill" class="mt-1.5 px-3 py-1 rounded-full bg-champagne border border-burgundy/15 text-[11px] font-bold text-burgundy">
+              Duration: 7h 15m
+            </p>
+
+            <!-- Optional CPE / Accreditation Notice (Used for Generative AI NASBA CPE & Coursera) -->
+            <div id="cert-accreditation-box" class="mt-4 pt-4 border-t border-burgundy/10 text-[11px] text-muted leading-relaxed text-left w-full">
+              Issued upon verified completion of curriculum modules and assessments.
+            </div>
+          </div>
+
+          <!-- Right Certificate Body Column (Cols 5-12) -->
+          <div class="md:col-span-8 flex flex-col justify-between space-y-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-burgundy/65">
+                Certificate of Completion
+              </p>
+              <h3 id="cert-modal-title" class="font-display font-bold text-2xl sm:text-3xl text-burgundy uppercase leading-tight mt-1.5">
+                Complete Guide to SQL for Data Engineering: from Beginner to Advanced
+              </h3>
+
+              <div class="mt-5 p-4 rounded-xl bg-champagne/45 border border-burgundy/12">
+                <p class="text-[11px] uppercase tracking-widest text-muted font-semibold">Course Completed By</p>
+                <p class="font-display font-bold text-2xl text-burgundy uppercase tracking-wide mt-0.5">
+                  Aswin George
+                </p>
+              </div>
+            </div>
+
+            <!-- Top Skills / Courses Covered -->
+            <div>
+              <p id="cert-skills-heading" class="text-xs font-bold uppercase tracking-widest text-burgundy/75 mb-2.5">
+                Top Skills Covered
+              </p>
+              <div id="cert-skills-list" class="flex flex-wrap gap-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Signatory & Official Certificate ID Footer -->
+            <div class="pt-5 border-t border-burgundy/12 grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+              <div>
+                <p id="cert-signatory-name" class="font-display font-bold text-base text-burgundy">
+                  Shea Hanson
+                </p>
+                <p id="cert-signatory-role" class="text-xs text-muted">
+                  Head of Learning Content Strategy
+                </p>
+              </div>
+
+              <div class="sm:text-right">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-burgundy/60">
+                  Official Certificate ID
+                </p>
+                <div class="mt-1 flex items-center sm:justify-end gap-2">
+                  <code id="cert-id-code" class="text-[10px] sm:text-[11px] font-mono bg-alabaster px-2.5 py-1 rounded-lg border border-burgundy/15 text-burgundy break-all">
+                    36c15elaf8b28bbfca3b56dc37f0e6efcb5fda162f8b556e50bd8b3a8068d958
+                  </code>
+                  <button id="copy-cert-id-btn" onclick="copyCurrentCertId()" title="Copy Certificate ID" class="no-print shrink-0 px-2.5 py-1 rounded-lg bg-champagne hover:bg-champagneDark text-burgundy text-[11px] font-semibold border border-burgundy/15">
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // 2. Clipboard Copy with Safe Fallback & Toast Notification
+    function copyText(text, customMessage) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(customMessage || 'Copied to clipboard');
+      } catch (err) {
+        showToast('Copied: ' + text);
+      }
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      if (!toast || !toastMessage) return;
+
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // 3. Skills Category Interactive Filtering
+    const filterButtons = document.querySelectorAll('.skill-filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedFilter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-burgundy', 'text-champagne');
+          b.classList.add('bg-alabaster', 'text-burgundy', 'border', 'border-burgundy/15');
+        });
+        btn.classList.remove('bg-alabaster', 'text-burgundy', 'border', 'border-burgundy/15');
+        btn.classList.add('bg-burgundy', 'text-champagne');
+
+        skillCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (selectedFilter === 'all' || category === selectedFilter) {
+            card.classList.remove('hidden');
+            if (selectedFilter !== 'all') {
+              card.classList.add('md:col-span-2');
+            } else {
+              card.classList.remove('md:col-span-2');
+            }
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Interactive Contact Form Handler
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const inquiry = document.getElementById('inquiry-type').value;
+
+        if (formFeedback) {
+          formFeedback.textContent = `Thank you, ${name}. Your message regarding "${inquiry}" has been prepared.`;
+          formFeedback.classList.remove('hidden');
+        }
+        showToast(`Message sent. Thank you, ${name}.`);
+        contactForm.reset();
+      });
+    }
+
+    // 5. Authentic Certificate PDF Viewer Data & Controls (From Uploaded PDFs)
+    const certificatesData = {
+      genai: {
+        title: 'What Is Generative AI?',
+        issuer: 'LinkedIn Learning',
+        sealBadge: 'in',
+        metaPill: 'CPE Credit: 2.00 • NASBA #140940',
+        accreditation: 'National Registry of CPE Sponsors (QAS Self Study). Registered with NASBA (Registry ID: #140940). Field of Study: Information Technology — Generative AI.',
+        skillsHeading: 'Top Skills Covered',
+        skills: ['Generative AI Tools', 'Artificial Intelligence (AI)'],
+        signatoryName: 'Shea Hanson',
+        signatoryRole: 'Head of Learning Content Strategy, LinkedIn Learning',
+        certId: '160c6c8fb77fd2d81eac229c75f81ec604e1498b201f0ec989602241c0b10de9',
+        url: 'https://lnkd.in/dEGSUQYB'
+      },
+      career: {
+        title: 'Introduction to Career Skills in Data Analytics',
+        issuer: 'LinkedIn Learning',
+        sealBadge: 'in',
+        metaPill: 'Duration: 2 hours 21 minutes',
+        accreditation: 'Official LinkedIn Learning Course Completion Certificate verifying core analytical workflows and data career readiness.',
+        skillsHeading: 'Top Skills Covered',
+        skills: ['Data Analytics', 'Tech Career Skills'],
+        signatoryName: 'Shea Hanson',
+        signatoryRole: 'Head of Learning Content Strategy, LinkedIn Learning',
+        certId: 'eb9ff57657e994f45ca63be9c3e27917dd05c4fd6ffbd54f428937c817239fc0',
+        url: 'https://lnkd.in/dz74rr2j'
+      },
+      sqladmin: {
+        title: 'SQL Server Administration',
+        issuer: 'LinkedIn Learning',
+        sealBadge: 'in',
+        metaPill: 'Duration: 12 hours 22 minutes',
+        accreditation: 'Official LinkedIn Learning Course Completion Certificate covering enterprise database administration, security, and performance tuning.',
+        skillsHeading: 'Top Skills Covered',
+        skills: ['Microsoft SQL Server', 'Database Administration'],
+        signatoryName: 'Shea Hanson',
+        signatoryRole: 'Head of Learning Content Strategy, LinkedIn Learning',
+        certId: '66eadba42530e8ce1de6ae91bb5cc3b5f39d39403d5568226412da91e0f6badd',
+        url: 'https://lnkd.in/d3nwPeg7'
+      },
+      sqleng: {
+        title: 'Complete Guide to SQL for Data Engineering: from Beginner to Advanced',
+        issuer: 'LinkedIn Learning',
+        sealBadge: 'in',
+        metaPill: 'Duration: 7 hours 15 minutes',
+        accreditation: 'Official LinkedIn Learning Course Completion Certificate verifying advanced SQL querying, schema design, and data engineering pipelines.',
+        skillsHeading: 'Top Skills Covered',
+        skills: ['Data Engineering', 'SQL'],
+        signatoryName: 'Shea Hanson',
+        signatoryRole: 'Head of Learning Content Strategy, LinkedIn Learning',
+        certId: '36c15elaf8b28bbfca3b56dc37f0e6efcb5fda162f8b556e50bd8b3a8068d958',
+        url: 'https://lnkd.in/d8TvY2mW'
+      },
+      snowflake: {
+        title: 'Intro to Snowflake for Devs, Data Scientists, Data Engineers',
+        issuer: 'LinkedIn Learning',
+        sealBadge: 'in',
+        metaPill: 'Duration: 5 hours 27 minutes',
+        accreditation: 'Official LinkedIn Learning Course Completion Certificate verifying cloud data warehousing architecture and Snowflake analytics workflows.',
+        skillsHeading: 'Top Skills Covered',
+        skills: ['Snowflake', 'Data Engineering'],
+        signatoryName: 'Shea Hanson',
+        signatoryRole: 'Head of Learning Content Strategy, LinkedIn Learning',
+        certId: '87c016b6f4eb973625a5cd975af5eb8d36ce344d39a4c16f4d480be404c36382',
+        url: 'https://lnkd.in/dZsq7dy'
+      },
+      google: {
+        title: 'Google Finance Data Analyst Professional Certificate',
+        issuer: 'Coursera • Google Career Certificates',
+        sealBadge: 'G',
+        metaPill: '8-Course Professional Certificate',
+        accreditation: 'Successfully completed the online, non-credit Google Finance Data Analyst Professional Certificate specialization via Coursera.',
+        skillsHeading: '8 Courses Completed in Specialization',
+        skills: [
+          '1. Foundations: Data, Data, Everywhere',
+          '2. Ask Questions to Make Data-Driven Decisions',
+          '3. Prepare Data for Exploration',
+          '4. Process Data from Dirty to Clean',
+          '5. Analyze Data to Answer Questions',
+          '6. Share Data Through the Art of Visualization',
+          '7. Data Analysis with R Programming',
+          '8. Google Data Analytics Capstone: Complete a Case Study'
+        ],
+        signatoryName: 'Amanda Brophy',
+        signatoryRole: 'Global Director of Google Career Certificates',
+        certId: 'G3PUDFD5USMD',
+        url: 'https://coursera.org/verify/professional-cert/G3PUDFD5USMD'
+      }
+    };
+
+    const certPdfModal = document.getElementById('cert-pdf-modal');
+    let activeCertId = '';
+
+    function openCertPdf(key) {
+      const data = certificatesData[key];
+      if (!data || !certPdfModal) return;
+
+      activeCertId = data.certId;
+
+      document.getElementById('cert-modal-issuer-top').textContent = data.issuer;
+      document.getElementById('cert-seal-badge').textContent = data.sealBadge;
+      document.getElementById('cert-issuer-name').textContent = data.issuer;
+      document.getElementById('cert-meta-pill').textContent = data.metaPill;
+      document.getElementById('cert-accreditation-box').textContent = data.accreditation;
+      document.getElementById('cert-modal-title').textContent = data.title;
+      document.getElementById('cert-skills-heading').textContent = data.skillsHeading;
+      document.getElementById('cert-signatory-name').textContent = data.signatoryName;
+      document.getElementById('cert-signatory-role').textContent = data.signatoryRole;
+      document.getElementById('cert-id-code').textContent = data.certId;
+      document.getElementById('cert-modal-external-link').setAttribute('href', data.url);
+
+      const skillsContainer = document.getElementById('cert-skills-list');
+      skillsContainer.innerHTML = '';
+      data.skills.forEach(skill => {
+        const badge = document.createElement('span');
+        badge.className = 'px-3 py-1.5 rounded-xl bg-alabaster border border-burgundy/15 text-xs font-semibold text-burgundy';
+        badge.textContent = skill;
+        skillsContainer.appendChild(badge);
+      });
+
+      certPdfModal.classList.remove('hidden');
+      certPdfModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function copyCurrentCertId() {
+      if (activeCertId) {
+        copyText(activeCertId, 'Certificate ID copied to clipboard');
+      }
+    }
+
+    function closeCertPdf() {
+      if (!certPdfModal) return;
+      certPdfModal.classList.add('hidden');
+      certPdfModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    if (certPdfModal) {
+      certPdfModal.addEventListener('click', (e) => {
+        if (e.target === certPdfModal) {
+          closeCertPdf();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
